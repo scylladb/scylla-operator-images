@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/ubi9/podman:9.7@sha256:e1b2b62c9cf057b681169310b1d74c1d7051832e2c01f055d656bc34c304fd37
+FROM registry.access.redhat.com/ubi9/podman:9.9@sha256:f5a4b803761ac7fb60931dc225041dba9678a4f6bffdb2dbe14f9a3ae3ac02bb
 
 ENV GOPATH=/go \
     GOROOT=/usr/local/go
@@ -9,11 +9,11 @@ RUN set -euExo pipefail && shopt -s inherit_errexit && \
     dnf install -y rsync git make tar gzip skopeo jq procps-ng && \
     dnf clean all && \
     case $(arch) in \
-        x86_64) architecture="amd64" checksum="bfed9e8e85e05c5bedf2b853062b879a223db41e63085b74ffdf2a3b4f816032d4df3816fcbf7e484e2a34782803f39531705dc873bbd9dc7f3031bc4edadcdf" ;; \
-        aarch64) architecture="arm64" checksum="9b77bfe592785400a65ff3abd1b9f9a2ff440db7b37ef34ee009a94bf41b88f3801ec4227ffc55316001379123c7cf3bd2ce3226a317a6ba86f68d8d178193d6" ;; \
+        x86_64) architecture="amd64" checksum="8185f80a70473ae6ff0746bd5a2662b072aade79dc8ac60fb96757114ce0f25310e71ed33d9285df4f2913ee90e4b3ce4294b259d90f37727c0e5eecd533f1ed" ;; \
+        aarch64) architecture="arm64" checksum="fd085011b86b41540167bf586d6c0bdc27f5a41e23aedd951241edfabcbd2ddf6abd2a0d0e8b2228fff72e987b4692cc61979e3d6cca8a57d657f368d38b247d" ;; \
         *) exit 42;; \
     esac && \
-    /tmp/download-file.sh "https://go.dev/dl/go1.26.8.linux-${architecture}.tar.gz" "${checksum}" | tar -C /usr/local -xzf - && \
+    /tmp/download-file.sh "https://go.dev/dl/go1.27.5.linux-${architecture}.tar.gz" "${checksum}" | tar -C /usr/local -xzf - && \
     ln -s /usr/local/go/bin/go /usr/local/bin/go && \
     go install github.com/mikefarah/yq/v4@v4.44.3 && \
     mv "$( go env GOPATH )/bin/yq" /usr/local/bin/ && \
