@@ -1,4 +1,4 @@
-FROM quay.io/buildah/stable:v1.37
+FROM quay.io/buildah/stable:v1.46
 
 RUN set -euExo pipefail && shopt -s inherit_errexit && \
     dnf install -y git && \
